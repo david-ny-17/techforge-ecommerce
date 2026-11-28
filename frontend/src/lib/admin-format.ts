@@ -60,3 +60,24 @@ export const formatDateTime = (iso: string) =>
     hour: "2-digit",
     minute: "2-digit",
   })
+
+
+const pad2 = (n: number) => String(n).padStart(2, "0")
+
+// ISO (UTC) -> "2026-12-01T09:30" en la hora local del navegador, para <input type="datetime-local">
+export function toDateTimeLocal(iso: string | null | undefined): string {
+  if (!iso) return ""
+  const date = new Date(iso)
+  if (Number.isNaN(date.getTime())) return ""
+  return (
+    `${date.getFullYear()}-${pad2(date.getMonth() + 1)}-${pad2(date.getDate())}` +
+    `T${pad2(date.getHours())}:${pad2(date.getMinutes())}`
+  )
+}
+
+// "2026-12-01T09:30" (hora local) -> ISO en UTC, o null si está vacío o es inválido
+export function fromDateTimeLocal(value: string): string | null {
+  if (!value) return null
+  const date = new Date(value)
+  return Number.isNaN(date.getTime()) ? null : date.toISOString()
+}
