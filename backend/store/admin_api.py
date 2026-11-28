@@ -278,6 +278,8 @@ class AdminOrderSerializer(serializers.ModelSerializer):
             "created_at",
             "shipping_address",
             "shipping_city",
+            "coupon_code",
+            "discount_amount",
             "items_count",
             "items",
         )
