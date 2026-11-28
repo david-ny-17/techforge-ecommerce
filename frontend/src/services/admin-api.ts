@@ -1,9 +1,15 @@
 import { api } from "@/services/api"
 import type {
+  AdminCoupon,
+  AdminCouponPayload,
+  AdminCouponSummary,
   AdminCustomer,
   AdminDashboardData,
   AdminOrder,
   AdminProduct,
+  AdminPromotion,
+  AdminPromotionPayload,
+  AdminPromotionSummary,
   PaginatedResponse,
 } from "@/types"
 
@@ -107,4 +113,89 @@ export async function setCustomerActive(id: number, isActive: boolean): Promise<
     is_active: isActive,
   })
   return data
+}
+
+// ---------- Marketing: promociones ----------
+export type AdminPromotionQuery = {
+  page?: number
+  search?: string
+  status?: string // "active" | "scheduled" | "expired" | "paused"
+  ordering?: string
+}
+
+export async function getAdminPromotions(
+  query: AdminPromotionQuery
+): Promise<PaginatedResponse<AdminPromotion>> {
+  const { data } = await api.get<PaginatedResponse<AdminPromotion>>("admin/promotions/", {
+    params: clean(query),
+  })
+  return data
+}
+
+// Cuántas promociones hay en cada estado (para las tarjetas de resumen)
+export async function getAdminPromotionSummary(): Promise<AdminPromotionSummary> {
+  const { data } = await api.get<AdminPromotionSummary>("admin/promotions/summary/")
+  return data
+}
+
+export async function createAdminPromotion(
+  payload: AdminPromotionPayload
+): Promise<AdminPromotion> {
+  const { data } = await api.post<AdminPromotion>("admin/promotions/", payload)
+  return data
+}
+
+// Edición parcial: sirve para guardar el formulario y para pausar o activar (solo is_active)
+export async function updateAdminPromotion(
+  id: number,
+  payload: Partial<AdminPromotionPayload>
+): Promise<AdminPromotion> {
+  const { data } = await api.patch<AdminPromotion>(`admin/promotions/${id}/`, payload)
+  return data
+}
+
+export async function deleteAdminPromotion(id: number): Promise<void> {
+  await api.delete(`admin/promotions/${id}/`)
+}
+
+// ---------- Marketing: cupones ----------
+export type AdminCouponQuery = {
+  page?: number
+  search?: string
+  status?: string // "active" | "scheduled" | "expired" | "exhausted" | "paused"
+  discount_type?: string // "PERCENT" | "FIXED"
+  ordering?: string
+}
+
+export async function getAdminCoupons(
+  query: AdminCouponQuery
+): Promise<PaginatedResponse<AdminCoupon>> {
+  const { data } = await api.get<PaginatedResponse<AdminCoupon>>("admin/coupons/", {
+    params: clean(query),
+  })
+  return data
+}
+
+// Cupones por estado, canjes y soles descontados (para las tarjetas de resumen)
+export async function getAdminCouponSummary(): Promise<AdminCouponSummary> {
+  const { data } = await api.get<AdminCouponSummary>("admin/coupons/summary/")
+  return data
+}
+
+export async function createAdminCoupon(payload: AdminCouponPayload): Promise<AdminCoupon> {
+  const { data } = await api.post<AdminCoupon>("admin/coupons/", payload)
+  return data
+}
+
+// Edición parcial: sirve para guardar el formulario y para pausar o activar (solo is_active)
+export async function updateAdminCoupon(
+  id: number,
+  payload: Partial<AdminCouponPayload>
+): Promise<AdminCoupon> {
+  const { data } = await api.patch<AdminCoupon>(`admin/coupons/${id}/`, payload)
+  return data
+}
+
+export async function deleteAdminCoupon(id: number): Promise<void> {
+  await api.delete(`admin/coupons/${id}/`)
 }
