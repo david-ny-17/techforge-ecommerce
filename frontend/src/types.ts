@@ -334,6 +334,94 @@ export interface AdminCustomer {
   total_spent: number // soles gastados en pedidos pagados
 }
 
+// ---------- Marketing del panel: promociones y cupones ----------
+export type PromotionStatus = "active" | "scheduled" | "expired" | "paused"
+export type CouponStatus = "active" | "scheduled" | "expired" | "exhausted" | "paused"
+export type CouponDiscountType = "PERCENT" | "FIXED"
+
+export interface AdminPromotionProduct {
+  id: number
+  name: string
+  slug: string
+}
+
+export interface AdminPromotion {
+  id: number
+  name: string
+  description: string
+  discount_percent: number
+  starts_at: string // fecha ISO
+  ends_at: string // fecha ISO
+  is_active: boolean
+  status: PromotionStatus // lo calcula el servidor
+  products: AdminPromotionProduct[] // productos sueltos de la oferta
+  categories: PromotionCategory[] // categorías enteras de la oferta
+  created_at: string
+}
+
+// Lo que se envía al crear o editar: el alcance viaja como listas de ids
+export interface AdminPromotionPayload {
+  name: string
+  description: string
+  discount_percent: number
+  starts_at: string
+  ends_at: string
+  is_active: boolean
+  product_ids: number[]
+  category_ids: number[]
+}
+
+export interface AdminPromotionSummary {
+  total: number
+  active: number
+  scheduled: number
+  expired: number
+  paused: number
+}
+
+export interface AdminCoupon {
+  id: number
+  code: string
+  description: string
+  discount_type: CouponDiscountType
+  value: string // DRF devuelve los decimales como texto
+  discount_label: string // "-10 %" o "-S/ 50.00"
+  min_purchase: string
+  starts_at: string | null
+  expires_at: string | null
+  max_uses: number | null // null = ilimitado
+  max_uses_per_user: number | null // null = ilimitado
+  is_active: boolean
+  status: CouponStatus // lo calcula el servidor
+  used_count: number // usos en pedidos PAGADOS
+  discount_given: string // soles descontados en pedidos pagados
+  created_at: string
+}
+
+export interface AdminCouponPayload {
+  code: string
+  description: string
+  discount_type: CouponDiscountType
+  value: string
+  min_purchase: string
+  starts_at: string | null
+  expires_at: string | null
+  max_uses: number | null
+  max_uses_per_user: number | null
+  is_active: boolean
+}
+
+export interface AdminCouponSummary {
+  total: number
+  active: number
+  scheduled: number
+  expired: number
+  exhausted: number
+  paused: number
+  uses: number // canjes en pedidos pagados
+  discount_given: string // soles descontados en total
+}
+
 // ---------- Cuenta ----------
 export interface ProfileUpdate {
   first_name: string
