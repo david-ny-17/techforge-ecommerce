@@ -10,6 +10,8 @@ from .admin_api import (
     AdminProductViewSet,
     ThrottledTokenObtainPairView,
 )
+from .admin_coupons_api import AdminCouponViewSet
+from .admin_promotions_api import AdminPromotionViewSet
 from .promotions_api import PromotionListView
 from .saved_builds import SavedBuildViewSet
 from .views import (
@@ -33,6 +35,8 @@ admin_router = SimpleRouter()
 admin_router.register("products", AdminProductViewSet, basename="admin-product")
 admin_router.register("orders", AdminOrderViewSet, basename="admin-order")
 admin_router.register("customers", AdminCustomerViewSet, basename="admin-customer")
+admin_router.register("promotions", AdminPromotionViewSet, basename="admin-promotion")
+admin_router.register("coupons", AdminCouponViewSet, basename="admin-coupon")
 
 urlpatterns = [
     # Autenticación
