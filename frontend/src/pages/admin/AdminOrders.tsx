@@ -9,6 +9,7 @@ import { formatDateTime, isFresh, ORDER_STATUS, timeAgo } from "@/lib/admin-form
 import { INPUT_CLASS, SELECT_CLASS } from "@/lib/admin-styles"
 import { formatPrice } from "@/lib/format"
 import { useDebouncedValue } from "@/lib/use-debounce"
+import { usePageTitle } from "@/lib/use-page-title"
 import { usePolling } from "@/lib/use-polling"
 import { getAdminOrders } from "@/services/admin-api"
 import type { AdminOrder } from "@/types"
@@ -24,6 +25,9 @@ const ORDERINGS = [
 ]
 
 export default function AdminOrders() {
+
+  usePageTitle("Admin · Pedidos")
+
   const [search, setSearch] = useState("")
   const [status, setStatus] = useState("")
   const [ordering, setOrdering] = useState("-created_at")
