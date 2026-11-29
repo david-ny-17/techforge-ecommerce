@@ -3,8 +3,12 @@ import { useNavigate } from "react-router-dom"
 
 import ChangePasswordForm from "@/components/ChangePasswordForm"
 import { useAuth } from "@/context/useAuth"
+import { usePageTitle } from "@/lib/use-page-title"
 
 export default function ChangePassword() {
+
+  usePageTitle("Cambiar contraseña")
+
   const { user, logout } = useAuth()
   const navigate = useNavigate()
   if (!user) return null
