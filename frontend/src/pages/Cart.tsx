@@ -6,8 +6,12 @@ import CouponBox from "@/components/CouponBox"
 import { DiscountBadge } from "@/components/PriceTag"
 import { useCart } from "@/context/useCart"
 import { formatPrice } from "@/lib/format"
+import { usePageTitle } from "@/lib/use-page-title"
 
 export default function Cart() {
+
+  usePageTitle("Mi carrito")
+
   const {
     cart,
     totalItems,
