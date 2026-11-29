@@ -314,6 +314,8 @@ export interface AdminOrder {
   created_at: string
   shipping_address: string
   shipping_city: string
+  coupon_code: string // "" si no usó cupón
+  discount_amount: string // lo que descontó el cupón
   items_count: number
   items: AdminOrderItem[]
 }
