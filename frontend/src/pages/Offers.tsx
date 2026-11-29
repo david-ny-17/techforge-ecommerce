@@ -7,6 +7,7 @@ import { Link, useSearchParams } from "react-router-dom"
 import Countdown from "@/components/Countdown"
 import ProductCard from "@/components/ProductCard"
 import { getServerOffset } from "@/lib/use-countdown"
+import { usePageTitle } from "@/lib/use-page-title"
 import { getProducts, getPromotions } from "@/services/api"
 import type { Product, Promotion, PromotionCategory } from "@/types"
 
@@ -153,6 +154,9 @@ function Hero({ promo, offsetMs, onExpire }: HeroProps) {
 }
 
 export default function Offers() {
+
+  usePageTitle("Ofertas")
+
   const [searchParams, setSearchParams] = useSearchParams()
   const categorySlug = searchParams.get("category") ?? ""
   const page = Math.max(1, Math.floor(Number(searchParams.get("page"))) || 1)
