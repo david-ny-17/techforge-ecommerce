@@ -6,6 +6,7 @@ import { useSearchParams } from "react-router-dom"
 
 import ProductCard from "@/components/ProductCard"
 import PromoBar from "@/components/PromoBar"
+import { usePageTitle } from "@/lib/use-page-title"
 import { getCategories, getProducts } from "@/services/api"
 import type { Category, Product } from "@/types"
 
@@ -395,6 +396,7 @@ export default function Catalog() {
   }
 
   const selectedCategory = categories.find((c) => c.slug === categorySlug)
+  usePageTitle(selectedCategory?.name ?? "Catálogo")
   const total = result?.total ?? 0
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE))
 
