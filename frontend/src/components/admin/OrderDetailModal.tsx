@@ -1,3 +1,4 @@
+import { Ticket } from "lucide-react"
 import type { ReactNode } from "react"
 import { Link } from "react-router-dom"
 
@@ -97,9 +98,32 @@ export default function OrderDetailModal({
           </table>
         </div>
 
+        {order.coupon_code && (
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-purple-500/30 bg-purple-500/10 px-4 py-3">
+            <div className="flex items-center gap-3">
+              <Ticket className="h-5 w-5 shrink-0 text-purple-300" />
+              <div>
+                <p className="text-xs uppercase tracking-wider text-purple-300/80">
+                  Cupón aplicado
+                </p>
+                <p className="font-mono text-base font-bold tracking-widest text-gray-100">
+                  {order.coupon_code}
+                </p>
+              </div>
+            </div>
+            <p className="text-right">
+              <span className="block text-xs text-zinc-400">Descuento</span>
+              <span className="text-lg font-semibold text-purple-200">
+                -{formatPrice(order.discount_amount)}
+              </span>
+            </p>
+          </div>
+        )}
+
         <div className="flex items-end justify-between gap-4">
           <p className="text-xs text-zinc-500">
             Los precios son los del momento de la compra, no los actuales.
+            {order.coupon_code && " El total ya incluye el descuento del cupón."}
           </p>
           <p className="text-right">
             <span className="mr-3 text-sm text-zinc-400">Total</span>
