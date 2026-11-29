@@ -7,6 +7,7 @@ import ChangePasswordForm from "@/components/ChangePasswordForm"
 import FormField from "@/components/FormField"
 import { useAuth } from "@/context/useAuth"
 import { parseApiError } from "@/lib/errors"
+import { usePageTitle } from "@/lib/use-page-title"
 import { updateProfile } from "@/services/account-api"
 import type { ProfileUpdate, User } from "@/types"
 
@@ -294,6 +295,9 @@ function ProfileContent({ user }: { user: User }) {
 }
 
 export default function Profile() {
+
+  usePageTitle("Mi perfil")
+
   const { user } = useAuth()
   if (!user) return null
   return <ProfileContent user={user} />
