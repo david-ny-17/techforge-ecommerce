@@ -23,6 +23,7 @@ import { BTN_GHOST, BTN_PRIMARY, INPUT_CLASS, SELECT_CLASS } from "@/lib/admin-s
 import { parseApiError } from "@/lib/errors"
 import { useCountdown } from "@/lib/use-countdown"
 import { useDebouncedValue } from "@/lib/use-debounce"
+import { usePageTitle } from "@/lib/use-page-title"
 import { usePolling } from "@/lib/use-polling"
 import {
   deleteAdminPromotion,
@@ -232,6 +233,9 @@ function PromotionCard({ promo, busy, onToggle, onEdit, onDelete }: PromotionCar
 }
 
 export default function AdminPromotions() {
+
+  usePageTitle("Admin · Promociones")
+
   const [search, setSearch] = useState("")
   const [status, setStatus] = useState("")
   const [ordering, setOrdering] = useState("-starts_at")
