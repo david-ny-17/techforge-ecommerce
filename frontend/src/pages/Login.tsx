@@ -6,8 +6,12 @@ import { Link, Navigate, useLocation } from "react-router-dom"
 import FormField from "@/components/FormField"
 import { useAuth } from "@/context/useAuth"
 import { parseApiError } from "@/lib/errors"
+import { usePageTitle } from "@/lib/use-page-title"
 
 export default function Login() {
+
+  usePageTitle("Iniciar sesión")
+
   const { user, loading, login } = useAuth()
   const location = useLocation()
 
