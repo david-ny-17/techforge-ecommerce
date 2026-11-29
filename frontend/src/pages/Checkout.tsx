@@ -19,6 +19,7 @@ import { useAuth } from "@/context/useAuth"
 import { useCart } from "@/context/useCart"
 import { parseCheckoutError } from "@/lib/errors"
 import { formatPrice } from "@/lib/format"
+import { usePageTitle } from "@/lib/use-page-title"
 import { confirmPayment, createPaymentIntent } from "@/services/api"
 import type { Order } from "@/types"
 
@@ -468,6 +469,9 @@ function CheckoutContent() {
 }
 
 export default function Checkout() {
+
+  usePageTitle("Finalizar compra")
+
   const stripe = getStripe()
 
   if (!stripe) {
