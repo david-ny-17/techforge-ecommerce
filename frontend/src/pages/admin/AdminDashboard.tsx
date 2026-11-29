@@ -17,6 +17,7 @@ import LiveActivity from "@/components/admin/LiveActivity"
 import SalesChart from "@/components/admin/SalesChart"
 import { useAuth } from "@/context/useAuth"
 import { formatPrice } from "@/lib/format"
+import { usePageTitle } from "@/lib/use-page-title"
 import { usePolling } from "@/lib/use-polling"
 import { getAdminDashboard } from "@/services/admin-api"
 
@@ -27,6 +28,9 @@ const PERIODS = [7, 30, 90]
 const count = (value: number) => value.toLocaleString("es-PE")
 
 export default function AdminDashboard() {
+
+  usePageTitle("Panel de administración")
+
   const { user } = useAuth()
   const [days, setDays] = useState(30)
   const { data, error, lastUpdated } = usePolling(() => getAdminDashboard(days), POLL_MS, days)
