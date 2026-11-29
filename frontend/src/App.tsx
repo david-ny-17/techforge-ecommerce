@@ -6,6 +6,7 @@ import Layout from "@/components/Layout"
 import ProtectedRoute from "@/components/ProtectedRoute"
 import AuthProvider from "@/context/AuthProvider"
 import CartProvider from "@/context/CartProvider"
+import AdminCoupons from "@/pages/admin/AdminCoupons"
 import AdminCustomers from "@/pages/admin/AdminCustomers"
 import AdminDashboard from "@/pages/admin/AdminDashboard"
 import AdminOrders from "@/pages/admin/AdminOrders"
@@ -61,6 +62,7 @@ export default function App() {
                 <Route path="/admin/orders" element={<AdminOrders />} />
                 <Route path="/admin/customers" element={<AdminCustomers />} />
                 <Route path="/admin/promotions" element={<AdminPromotions />} />
+                <Route path="/admin/coupons" element={<AdminCoupons />} />
               </Route>
             </Route>
           </Routes>

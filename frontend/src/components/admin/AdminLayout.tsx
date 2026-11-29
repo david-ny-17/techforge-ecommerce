@@ -6,6 +6,7 @@ import {
   Percent,
   ShoppingBag,
   Store,
+  Ticket,
   User,
   Users,
 } from "lucide-react"
@@ -28,6 +29,7 @@ const NAV_ITEMS: NavItem[] = [
   { to: "/admin/orders", label: "Pedidos", icon: ShoppingBag },
   { to: "/admin/customers", label: "Clientes", icon: Users },
   { to: "/admin/promotions", label: "Promociones", icon: Percent },
+  { to: "/admin/coupons", label: "Cupones", icon: Ticket },
 ]
 
 const sideLinkClass = ({ isActive }: { isActive: boolean }) =>
