@@ -22,6 +22,9 @@ import type {
 const MAX_PRODUCTS = 300
 const DEFAULT_DURATION_MS = 7 * 24 * 60 * 60 * 1000
 
+// Descuentos más usados, para elegirlos con un toque
+const PERCENT_PRESETS = [5, 10, 15, 20, 30, 50]
+
 interface PromotionFormModalProps {
   // null = promoción nueva
   promotion: AdminPromotion | null
@@ -283,32 +286,74 @@ export default function PromotionFormModal({
             label="Descuento (%)"
             htmlFor={`${uid}-percent`}
             error={fieldErrors.discount_percent}
+            hint="Escribe el número o arrastra el control deslizante."
             className="sm:col-span-2"
           >
-            <div className="flex items-center gap-4">
-              <input
-                id={`${uid}-percent`}
-                inputMode="numeric"
-                className={`${INPUT_CLASS} w-24 shrink-0 text-center`}
-                value={percent}
-                maxLength={2}
-                onChange={(e) => {
-                  setPercent(e.target.value.replace(/\D/g, ""))
-                  clearFieldError("discount_percent")
-                }}
-              />
-              <input
-                type="range"
-                min={1}
-                max={90}
-                aria-label="Descuento"
-                value={percentValid ? percentNumber : 1}
-                onChange={(e) => {
-                  setPercent(e.target.value)
-                  clearFieldError("discount_percent")
-                }}
-                className="w-full accent-purple-500"
-              />
+            <div className="space-y-3">
+              <div className="flex items-center gap-4">
+                {/* Caja del número: compacta, con el % dentro */}
+                <div className="relative w-24 shrink-0">
+                  <input
+                    id={`${uid}-percent`}
+                    inputMode="numeric"
+                    className={`${INPUT_CLASS} pr-8 text-center text-base font-semibold`}
+                    value={percent}
+                    maxLength={2}
+                    onChange={(e) => {
+                      setPercent(e.target.value.replace(/\D/g, ""))
+                      clearFieldError("discount_percent")
+                    }}
+                  />
+                  <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm text-zinc-500">
+                    %
+                  </span>
+                </div>
+
+                {/* Deslizador: se arrastra la bolita para elegir el descuento */}
+                <div className="min-w-0 flex-1">
+                  <input
+                    type="range"
+                    min={1}
+                    max={90}
+                    aria-label="Descuento: arrastra para ajustar"
+                    value={percentValid ? percentNumber : 1}
+                    onChange={(e) => {
+                      setPercent(e.target.value)
+                      clearFieldError("discount_percent")
+                    }}
+                    className="block h-2 w-full cursor-pointer accent-purple-500"
+                  />
+                  <div className="mt-1 flex justify-between text-[11px] text-zinc-500">
+                    <span>1%</span>
+                    <span>90%</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-xs text-zinc-500">Atajos:</span>
+                {PERCENT_PRESETS.map((preset) => {
+                  const active = percentValid && percentNumber === preset
+                  return (
+                    <button
+                      key={preset}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => {
+                        setPercent(String(preset))
+                        clearFieldError("discount_percent")
+                      }}
+                      className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
+                        active
+                          ? "border-purple-400/60 bg-purple-500/25 text-purple-100"
+                          : "border-white/10 bg-white/[0.04] text-zinc-400 hover:border-purple-500/40 hover:text-purple-200"
+                      }`}
+                    >
+                      {preset}%
+                    </button>
+                  )
+                })}
+              </div>
             </div>
           </Field>
 
