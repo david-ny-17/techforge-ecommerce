@@ -10,6 +10,7 @@ import {
   formatSpecValue,
   getProductImage,
 } from "@/lib/format"
+import { usePageTitle } from "@/lib/use-page-title"
 import { getProductBySlug } from "@/services/api"
 import type { Product } from "@/types"
 
@@ -21,6 +22,8 @@ export default function ProductDetail() {
   const [product, setProduct] = useState<Product | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+ 
+  usePageTitle(product?.name)
 
   useEffect(() => {
     if (!slug) return
