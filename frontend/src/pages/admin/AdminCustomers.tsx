@@ -10,6 +10,7 @@ import { INPUT_CLASS, SELECT_CLASS } from "@/lib/admin-styles"
 import { parseApiError } from "@/lib/errors"
 import { formatPrice } from "@/lib/format"
 import { useDebouncedValue } from "@/lib/use-debounce"
+import { usePageTitle } from "@/lib/use-page-title"
 import { usePolling } from "@/lib/use-polling"
 import { getAdminCustomers, setCustomerActive } from "@/services/admin-api"
 import type { AdminCustomer } from "@/types"
@@ -26,6 +27,9 @@ const ORDERINGS = [
 ]
 
 export default function AdminCustomers() {
+
+  usePageTitle("Admin · Clientes")
+
   const [search, setSearch] = useState("")
   const [status, setStatus] = useState("")
   const [ordering, setOrdering] = useState("-date_joined")
