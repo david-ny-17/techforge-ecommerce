@@ -6,6 +6,7 @@ import { Link, Navigate } from "react-router-dom"
 import FormField from "@/components/FormField"
 import { useAuth } from "@/context/useAuth"
 import { parseApiError } from "@/lib/errors"
+import { usePageTitle } from "@/lib/use-page-title"
 import type { RegisterData } from "@/types"
 
 const initialForm: RegisterData = {
@@ -18,6 +19,9 @@ const initialForm: RegisterData = {
 }
 
 export default function Register() {
+
+  usePageTitle("Crear cuenta")
+
   const { user, loading, register } = useAuth()
 
   const [form, setForm] = useState<RegisterData>(initialForm)
