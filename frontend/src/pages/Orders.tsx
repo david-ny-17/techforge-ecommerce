@@ -4,6 +4,7 @@ import { useEffect, useState } from "react"
 import { Link, useSearchParams } from "react-router-dom"
 
 import { formatPrice } from "@/lib/format"
+import { usePageTitle } from "@/lib/use-page-title"
 import { getOrders } from "@/services/api"
 import type { Order, OrderStatus } from "@/types"
 
@@ -36,6 +37,9 @@ interface OrdersResult {
 }
 
 export default function Orders() {
+
+  usePageTitle("Mis pedidos")
+
   const [searchParams, setSearchParams] = useSearchParams()
   const page = Math.max(1, Math.floor(Number(searchParams.get("page"))) || 1)
 
