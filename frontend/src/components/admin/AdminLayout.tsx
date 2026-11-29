@@ -1,4 +1,14 @@
-import { Cpu, LayoutDashboard, LogOut, Package, ShoppingBag, Store, User, Users } from "lucide-react"
+import {
+  Cpu,
+  LayoutDashboard,
+  LogOut,
+  Package,
+  Percent,
+  ShoppingBag,
+  Store,
+  User,
+  Users,
+} from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 import { Link, NavLink, Outlet, useNavigate } from "react-router-dom"
 
@@ -17,6 +27,7 @@ const NAV_ITEMS: NavItem[] = [
   { to: "/admin/products", label: "Productos", icon: Package },
   { to: "/admin/orders", label: "Pedidos", icon: ShoppingBag },
   { to: "/admin/customers", label: "Clientes", icon: Users },
+  { to: "/admin/promotions", label: "Promociones", icon: Percent },
 ]
 
 const sideLinkClass = ({ isActive }: { isActive: boolean }) =>

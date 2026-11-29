@@ -10,6 +10,7 @@ import AdminCustomers from "@/pages/admin/AdminCustomers"
 import AdminDashboard from "@/pages/admin/AdminDashboard"
 import AdminOrders from "@/pages/admin/AdminOrders"
 import AdminProducts from "@/pages/admin/AdminProducts"
+import AdminPromotions from "@/pages/admin/AdminPromotions"
 import Cart from "@/pages/Cart"
 import Catalog from "@/pages/Catalog"
 import ChangePassword from "@/pages/ChangePassword"
@@ -59,6 +60,7 @@ export default function App() {
                 <Route path="/admin/products" element={<AdminProducts />} />
                 <Route path="/admin/orders" element={<AdminOrders />} />
                 <Route path="/admin/customers" element={<AdminCustomers />} />
+                <Route path="/admin/promotions" element={<AdminPromotions />} />
               </Route>
             </Route>
           </Routes>
