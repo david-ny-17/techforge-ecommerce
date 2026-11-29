@@ -6,6 +6,7 @@ import AddAllBar from "@/components/AddAllBar"
 import { sumPrices } from "@/lib/build-utils"
 import { parseApiError } from "@/lib/errors"
 import { formatPrice } from "@/lib/format"
+import { usePageTitle } from "@/lib/use-page-title"
 import { deleteSavedBuild, getSavedBuilds } from "@/services/api"
 import type { SavedBuild } from "@/types"
 
@@ -123,6 +124,9 @@ function BuildCard({
 }
 
 export default function SavedBuilds() {
+
+  usePageTitle("Mis armados")
+
   const [builds, setBuilds] = useState<SavedBuild[] | null>(null)
   const [loadError, setLoadError] = useState<string | null>(null)
   const [actionError, setActionError] = useState<string | null>(null)
