@@ -2,6 +2,7 @@ import { CheckCircle2 } from "lucide-react"
 import { Link, Navigate, useLocation } from "react-router-dom"
 
 import { formatPrice } from "@/lib/format"
+import { usePageTitle } from "@/lib/use-page-title"
 import type { Order } from "@/types"
 
 interface SuccessState {
@@ -9,6 +10,9 @@ interface SuccessState {
 }
 
 export default function OrderSuccess() {
+
+  usePageTitle("Pago procesado")
+
   const state = useLocation().state as SuccessState | null
   const order = state?.order
 
