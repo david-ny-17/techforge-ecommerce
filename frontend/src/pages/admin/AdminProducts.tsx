@@ -10,6 +10,7 @@ import { BTN_GHOST, BTN_PRIMARY, INPUT_CLASS, SELECT_CLASS } from "@/lib/admin-s
 import { parseApiError } from "@/lib/errors"
 import { formatPrice } from "@/lib/format"
 import { useDebouncedValue } from "@/lib/use-debounce"
+import { usePageTitle } from "@/lib/use-page-title"
 import { usePolling } from "@/lib/use-polling"
 import { deleteAdminProduct, getAdminProducts } from "@/services/admin-api"
 import { getCategories } from "@/services/api"
@@ -29,6 +30,9 @@ const ORDERINGS = [
 ]
 
 export default function AdminProducts() {
+
+  usePageTitle("Admin · Productos")
+
   const [search, setSearch] = useState("")
   const [category, setCategory] = useState("")
   const [status, setStatus] = useState("")
