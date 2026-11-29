@@ -24,6 +24,7 @@ import { BTN_GHOST, BTN_PRIMARY, INPUT_CLASS, SELECT_CLASS } from "@/lib/admin-s
 import { parseApiError } from "@/lib/errors"
 import { formatPrice } from "@/lib/format"
 import { useDebouncedValue } from "@/lib/use-debounce"
+import { usePageTitle } from "@/lib/use-page-title"
 import { usePolling } from "@/lib/use-polling"
 import {
   deleteAdminCoupon,
@@ -268,6 +269,9 @@ function CouponCard({ coupon, busy, onToggle, onEdit, onDelete }: CouponCardProp
 }
 
 export default function AdminCoupons() {
+
+  usePageTitle("Admin · Cupones")
+
   const [search, setSearch] = useState("")
   const [status, setStatus] = useState("")
   const [type, setType] = useState("")
