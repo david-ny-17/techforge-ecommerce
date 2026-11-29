@@ -9,6 +9,7 @@ import { useAuth } from "@/context/useAuth"
 import { defaultBuildName, sumPrices } from "@/lib/build-utils"
 import { parseSavedBuildError, parseSmartBuilderError } from "@/lib/errors"
 import { formatPrice } from "@/lib/format"
+import { usePageTitle } from "@/lib/use-page-title"
 import { askSmartBuilder, createSavedBuild } from "@/services/api"
 import type { BuilderTurn, SmartBuilderHistoryTurn } from "@/types"
 
@@ -273,6 +274,9 @@ function UserBubble({ text }: { text: string }) {
 }
 
 export default function SmartBuilder() {
+
+  usePageTitle("Smart Builder IA")
+
   const [turns, setTurns] = useState<BuilderTurn[]>(loadTurns)
   const [prompt, setPrompt] = useState("")
   // Consulta en curso (o que falló): aún no es un turno completo
