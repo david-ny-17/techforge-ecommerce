@@ -1,4 +1,4 @@
-<h1 align="center">⚡ TechForge</h1>
+<h1 align="center"> TechForge</h1>
 
 <p align="center">
   <b>E-commerce full stack de hardware y periféricos con un asistente de IA que arma tu PC.</b><br/>
@@ -26,7 +26,7 @@
 
 ---
 
-## 📑 Tabla de contenidos
+##  Tabla de contenidos
 
 - [Sobre el proyecto](#-sobre-el-proyecto)
 - [Funcionalidades](#-funcionalidades)
@@ -43,7 +43,7 @@
 
 ---
 
-## 📌 Sobre el proyecto
+##  Sobre el proyecto
 
 **TechForge** es una tienda en línea de hardware de computadoras (procesadores, tarjetas gráficas, laptops, periféricos y más) con precios en **soles peruanos (S/)**.
 
@@ -58,9 +58,9 @@ El proyecto está dividido en dos aplicaciones:
 
 ---
 
-## ✨ Funcionalidades
+##  Funcionalidades
 
-### 🛍️ Tienda
+###  Tienda
 
 - [x] Catálogo con **15 categorías** y más de **350 productos** de ejemplo (hardware 2024-2026)
 - [x] Búsqueda, filtros y ordenamiento por precio efectivo
@@ -72,7 +72,7 @@ El proyecto está dividido en dos aplicaciones:
 - [x] Historial de pedidos del cliente
 - [x] Registro, inicio de sesión (JWT), perfil y cambio de contraseña
 
-### 🤖 Smart Builder (IA)
+###  Smart Builder (IA)
 
 - [x] Chat con Gemini que arma PCs completas según uso y presupuesto
 - [x] Recomienda únicamente productos del catálogo (con sus precios vigentes)
@@ -81,7 +81,7 @@ El proyecto está dividido en dos aplicaciones:
 - [x] Guardado de armados (**Mis armados**) y botón para agregar todo al carrito
 - [x] Límite de uso por minuto para proteger la API
 
-### 🧑‍💼 Panel de administración
+###  Panel de administración
 
 - [x] **Dashboard** con KPIs, gráfico de ventas, productos más vendidos y alertas de stock bajo
 - [x] Actividad en vivo de pedidos y nuevos clientes
@@ -89,12 +89,12 @@ El proyecto está dividido en dos aplicaciones:
 - [x] Gestión de **promociones** y **cupones**
 - [x] Acceso restringido a personal (`is_staff`) con cambio obligatorio de la contraseña inicial
 
-### 🎨 Experiencia de usuario
+###  Experiencia de usuario
 
 - [x] Portada animada con escenas **3D** (React Three Fiber) y alternativa si el navegador no soporta WebGL
 - [x] Diseño responsive con Tailwind CSS 4 y animaciones con Motion
 
-### 🔒 Seguridad
+###  Seguridad
 
 - [x] Autenticación JWT (access de 1 día, refresh de 7 días)
 - [x] Límite de intentos en el login y en la validación de cupones
@@ -103,7 +103,7 @@ El proyecto está dividido en dos aplicaciones:
 
 ---
 
-## 🖼️ Capturas de pantalla
+##  Capturas de pantalla
 
 ### Tienda
 
@@ -139,7 +139,7 @@ El proyecto está dividido en dos aplicaciones:
 
 ---
 
-## 🛠️ Tecnologías
+##  Tecnologías
 
 ### Frontend
 
@@ -170,7 +170,7 @@ El proyecto está dividido en dos aplicaciones:
 
 ---
 
-## 🧩 Arquitectura
+##  Arquitectura
 
 ```mermaid
 flowchart LR
@@ -204,7 +204,7 @@ sequenceDiagram
 
 ---
 
-## 🗄️ Modelo de datos
+##  Modelo de datos
 
 ```mermaid
 erDiagram
@@ -269,7 +269,7 @@ erDiagram
 
 ---
 
-## 🚀 Instalación
+##  Instalación
 
 ### Requisitos previos
 
@@ -367,9 +367,9 @@ Con Stripe en modo de prueba puedes usar la tarjeta `4242 4242 4242 4242`, cualq
 
 ---
 
-## 🔐 Variables de entorno
+##  Variables de entorno
 
-> ⚠️ Nunca subas tus archivos `.env` al repositorio. Ya están ignorados en `.gitignore`; usa los archivos `.env.example` como plantilla.
+>  Nunca subas tus archivos `.env` al repositorio. Ya están ignorados en `.gitignore`; usa los archivos `.env.example` como plantilla.
 
 ### `backend/.env`
 
@@ -443,7 +443,7 @@ El panel de Django (`/admin/`) también está disponible para tareas de mantenim
 
 ---
 
-## 📁 Estructura del proyecto
+##  Estructura del proyecto
 
 ```text
 techforge-ecommerce/
@@ -490,7 +490,7 @@ techforge-ecommerce/
 
 ---
 
-## ✅ Estado del proyecto
+##  Estado del proyecto
 
 | Módulo | Estado |
 |--------|:------:|
@@ -505,7 +505,7 @@ techforge-ecommerce/
 
 ---
 
-## 👥 Autores
+##  Autores
 
 <!-- Completa con los integrantes del proyecto -->
 
