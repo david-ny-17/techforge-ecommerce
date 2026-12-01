@@ -1,7 +1,11 @@
 import { Link } from "react-router-dom"
 import { Cpu } from "lucide-react"
+import { useAuth } from "@/context/useAuth"
 
 export default function Footer() {
+
+  const { user } = useAuth()
+
   return (
     <footer className="border-t border-zinc-800 bg-black">
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-8 sm:px-6 md:flex-row lg:px-8">
@@ -24,7 +28,10 @@ export default function Footer() {
             </Link>
           </li>
           <li>
-            <Link to="/login" className="transition-colors hover:text-purple-500">
+            <Link
+              to={user ? "/profile" : "/login"}
+              className="transition-colors hover:text-purple-500"
+            >
               Mi cuenta
             </Link>
           </li>
