@@ -369,7 +369,6 @@ Con Stripe en modo de prueba puedes usar la tarjeta `4242 4242 4242 4242`, cualq
 
 ##  Variables de entorno
 
->  Nunca subas tus archivos `.env` al repositorio. Ya están ignorados en `.gitignore`; usa los archivos `.env.example` como plantilla.
 
 ### `backend/.env`
 
