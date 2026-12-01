@@ -350,7 +350,7 @@ copy .env.example .env         # Windows
 npm run dev
 ```
 
-La aplicación queda disponible en **http://localhost:5173**.
+La aplicación queda disponible en **https://ecommerce.faccisa.shop/**.
 
 ### 4. Probar un pago
 
@@ -378,7 +378,7 @@ Con Stripe en modo de prueba puedes usar la tarjeta `4242 4242 4242 4242`, cualq
 | `DJANGO_SECRET_KEY` | En producción | Clave secreta de Django. Con `DEBUG=True` puede quedar vacía. |
 | `DJANGO_ALLOWED_HOSTS` | No | Hosts permitidos, separados por comas. Por defecto `localhost,127.0.0.1`. |
 | `DJANGO_CORS_ALLOWED_ORIGINS` | No | Orígenes del frontend permitidos. Por defecto `http://localhost:5173,http://127.0.0.1:5173`. |
-| `DJANGO_CSRF_TRUSTED_ORIGINS` | En producción con HTTPS | Por ejemplo `https://tu-dominio.com`. |
+| `DJANGO_CSRF_TRUSTED_ORIGINS` | completado |  `https://ecommerce.faccisa.shop/`. |
 | `GEMINI_API_KEY` | Sí | Clave de Google AI Studio para el Smart Builder. |
 | `GEMINI_MODEL` | No | Modelo de Gemini a usar (el valor por defecto está en `.env.example`). |
 | `STRIPE_SECRET_KEY` | Sí | Clave secreta de Stripe en modo de prueba (`sk_test_...`). |
@@ -391,7 +391,7 @@ Con Stripe en modo de prueba puedes usar la tarjeta `4242 4242 4242 4242`, cualq
 
 ---
 
-## 📡 Referencia de la API
+##  Referencia de la API
 
 Base URL en desarrollo: `http://localhost:8000/api/`
 
@@ -404,8 +404,8 @@ La autenticación usa el encabezado `Authorization: Bearer <access_token>`.
 | `POST` | `/auth/register/` | Público | Registrar un cliente |
 | `POST` | `/auth/login/` | Público | Iniciar sesión (con límite de intentos) |
 | `POST` | `/auth/refresh/` | Público | Renovar el token de acceso |
-| `GET` `PUT` `PATCH` | `/auth/profile/` | 🔒 Usuario | Ver o editar el perfil |
-| `POST` | `/auth/change-password/` | 🔒 Usuario | Cambiar la contraseña |
+| `GET` `PUT` `PATCH` | `/auth/profile/` |  Usuario | Ver o editar el perfil |
+| `POST` | `/auth/change-password/` |  Usuario | Cambiar la contraseña |
 
 ### Tienda
 
@@ -422,10 +422,10 @@ La autenticación usa el encabezado `Authorization: Bearer <access_token>`.
 
 | Método | Endpoint | Acceso | Descripción |
 |:------:|----------|:------:|-------------|
-| `POST` | `/create-payment-intent/` | 🔒 Usuario | Crea el pedido pendiente y el PaymentIntent de Stripe |
-| `POST` | `/confirm-payment/` | 🔒 Usuario | Verifica el pago con Stripe y marca el pedido como pagado |
-| `GET` | `/orders/` | 🔒 Usuario | Historial de pedidos |
-| `GET` `POST` `DELETE` | `/builds/` | 🔒 Usuario | Armados guardados |
+| `POST` | `/create-payment-intent/` |  Usuario | Crea el pedido pendiente y el PaymentIntent de Stripe |
+| `POST` | `/confirm-payment/` |  Usuario | Verifica el pago con Stripe y marca el pedido como pagado |
+| `GET` | `/orders/` |  Usuario | Historial de pedidos |
+| `GET` `POST` `DELETE` | `/builds/` |  Usuario | Armados guardados |
 
 ### Administración (solo personal)
 
@@ -493,14 +493,14 @@ techforge-ecommerce/
 
 | Módulo | Estado |
 |--------|:------:|
-| Catálogo, filtros y detalle de producto | ✅ Completo |
-| Carrito con sincronización de precios y stock | ✅ Completo |
-| Autenticación JWT y perfil de usuario | ✅ Completo |
-| Pagos con Stripe | ✅ Completo |
-| Promociones y cupones | ✅ Completo |
-| Smart Builder con Gemini | ✅ Completo |
-| Armados guardados | ✅ Completo |
-| Panel de administración | ✅ Completo |
+| Catálogo, filtros y detalle de producto |  Completo |
+| Carrito con sincronización de precios y stock |  Completo |
+| Autenticación JWT y perfil de usuario |  Completo |
+| Pagos con Stripe |  Completo |
+| Promociones y cupones |  Completo |
+| Smart Builder con Gemini |  Completo |
+| Armados guardados |  Completo |
+| Panel de administración |  Completo |
 
 ---
 
